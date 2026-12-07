@@ -30,7 +30,9 @@ if (RECIPE.trim().length === 0) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = join(here, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR
+  ? process.env.MAKEFUN_OUTPUT_DIR
+  : join(here, "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
 console.log(`wrote ${chars} characters to ${join(outDir, "entry.txt")}`);
